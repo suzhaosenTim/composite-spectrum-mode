@@ -8,7 +8,7 @@ cparams_i = [];
 cparams_i.eps = 1e-6;
 
 
-rad = 0.5 - 1e-6;
+rad = 0.4;
 start = tic; 
 chnkr = chunkerfunc(@(t) rad.*circle(t),cparams_i);
 %chnkr = refine(chnkr, struct('nover', 1));

@@ -26,55 +26,20 @@ chnkr2 = chunkerfunc(@(t) rotateline(t, pi/2, -0.5), cparams);
 fkern = @(s,t) chnk.lap2d.kern(s,t, 's');
 skern = @(s,t) chnk.lap2d.kern(s,t, 'sprime');
 
-opts = [];
-opts.sing = 'log';
-
-tic
-mat1 = chunkermat(chnkr, skern, opts);
-toc
-
-Aself = -0.5.*eye(chnkr.npt) + mat1;                                 % self-interaction A
-
 Rp = 1.5;
 M = 70; 
+opts_input = [];
+
+opts = [];
+opts.spec_compute = false;
+opts.rect_solve = true;
 
 
-j = 0:(M-1);
-src_pts = [];
-src_pts.r = Rp.*[cos(2*pi*j./(M)); sin(2*pi*j./(M))];              % pxypts used to form block B
 
-Bmat = skern(src_pts, chnkr); 
+[lhs,chnkr_img, src_pts] = formlhsMat(chnkr, chnkr1, chnkr2, fkern, skern, M, Rp,opts_input, opts);
+                           % form the rectangular lhs
 
-[x, y] = meshgrid(-1:1); 
-tral = [x(:).'; y(:).']; 
-tral = [tral(:,1:4), tral(:,6:end)];
-
-chnkrs =  sumSrccopies(chnkr, tral); 
-
-
-vals = 0;
-for k = 1:numel(chnkrs)
-    weights = chnkrs(k).wts(:).';
-    vals = vals + skern(chnkrs(k), chnkr).*weights;
-end
-
-Amat = Aself + vals;                                                   % full block A
-
-ctr = [0;0];
-tic
-[objcchnkr,Cmat] = formCblockmat(chnkr,ctr, fkern, skern, chnkr1, chnkr2);
-toc
-
-plot(objcchnkr); hold on;   scatter(src_pts.r(1,:), src_pts.r(2,:),'*');
-axis equal;
-
-tic
-Qmat = generatePeriodiz(chnkr1,chnkr2, M, Rp); 
-toc
-
-lhs = [Amat Bmat; 
-       Cmat Qmat];                                          % form the rectangular lhs
-
+                          
 [x1, y1] = meshgrid(-2:2); 
 tral1 = [x1(:).'; y1(:).'];  
 src_loc = [0; 0];                                         % 5x 5 source location
@@ -88,7 +53,7 @@ src_images.r = (src_loc + tral1);
 
 src_images.n = [1;0];
 
-rhsvec = hkern(src_images, chnkr);                          % check 
+rhsvec = hkern(src_images, chnkr);                           
 
 rhs1 = sum(rhsvec, 2);
 
@@ -110,12 +75,13 @@ toc
 dens1 = dens(1:chnkr.npt); 
 coefs = dens((chnkr.npt+1):end);           % extract densities of layer potentials and periodizing part
 
-
+objcchnkr = merge(chnkr_img);
 
 
 [xx, yy] = meshgrid(linspace(-.43,.43,10));
 
 targets = [xx(:).'; yy(:).']; 
+
 
 
 tic
@@ -137,8 +103,8 @@ tic
 Dsol = chunkerkerneval(chnkr, fkern, dens1, targets(:,out)); 
 toc
 
-for k = 1:length(chnkrs)
-    Dsol = Dsol + chunkerkerneval(chnkrs(k), fkern, dens1, targets(:,out));
+for k = 1:length(chnkr_img)
+    Dsol = Dsol + chunkerkerneval(chnkr_img(k), fkern, dens1, targets(:,out));
 end
 
 
