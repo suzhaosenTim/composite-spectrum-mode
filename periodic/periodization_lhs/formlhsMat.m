@@ -32,6 +32,7 @@ end
 high_contrast = false;
 rect_solve = false;
 spec_compute = true;
+effec_compute = false;
 
 if isfield(opts, 'high_contrast')
    high_contrast =  opts.high_contrast;
@@ -44,6 +45,11 @@ end
 
 if isfield(opts, 'spec_compute')
    spec_compute =  opts.spec_compute;
+end
+
+if isfield(opts, 'effec_compute')
+   effec_compute =  opts.effec_compute;
+   s = opts.s;
 end
 
 
@@ -88,6 +94,21 @@ if spec_compute
     varargout{1} = X;
 
     lhs = A_block - B*X;
+
+end
+
+if effec_compute
+    A_block = (s-0.5).*eye(chnkrs.npt) + mat1 + vals;
+    N = chnkrs.npt;
+    R = 1/M.*ones(M, 1); H = ones(N, 1);
+
+    Q = Qmat + Cmat*H*R.';
+
+    X = Q\Cmat;
+    varargout{1} = Bmat;
+    varargout{2} = Q;
+
+    lhs = A_block - Bmat*X;
 
 end
 

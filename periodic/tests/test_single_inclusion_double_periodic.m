@@ -119,6 +119,6 @@ err = sol - true_sol; % should be off by a constant
 
 err = abs(err - err(1));
 
-max(err)                % max absolute error
+assert(max(err) <1e-8)               % max absolute error
 
 

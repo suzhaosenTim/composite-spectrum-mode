@@ -37,9 +37,9 @@ opts_input.adaptive_correction = true;
 Rp = 3;
 M = 100; 
 
+opts =[];
 
-
-[~, ~, lhs]
+[lhs, X] = formlhsMat(chnkrs, chnkr1, chnkr2, fkern, skern, M, Rp, opts_input,opts);
 
 [rho, lambda] = eig(lhs);
 

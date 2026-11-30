@@ -85,9 +85,6 @@ semilogy(M, max_err, 'LineStyle','-');
 hold on 
 loglog(M, 1./(M.^(7)), 'LineStyle','--')
 
-figure(2); clf
-
-loglog(M, solv_err)
 
 
 
