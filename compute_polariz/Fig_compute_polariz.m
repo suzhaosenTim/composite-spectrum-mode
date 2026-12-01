@@ -27,20 +27,19 @@ chnkr1 = chnkrorg.move([], ctr2);
 
 chnkr_int = [chnkr, chnkr1];
 
- chnkrs = merge(chnkr_int);
+chnkrs = merge(chnkr_int);
 
 
 
 fkern = @(s,t) chnk.lap2d.kern(s,t,'sprime');
 
+
+
+
 opts = []; 
 opts.sing = 'log';
 opts.adaptive_correction= true; % use adaptive quadrature to handle near touching panels.
-
-start = tic;
 sysmat = chunkermat(chnkrs, fkern, opts);
-t1 = toc(start);
-fprintf('%5.2e s : time to discretize the integral operator\n',t1)
 
 epsi = 1e-3;
 s = linspace(0,1, 200) ;

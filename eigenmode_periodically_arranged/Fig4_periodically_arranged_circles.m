@@ -62,10 +62,14 @@ lhs = 0.5.*eye(chnkrs.npt) + sysmat  ;     % left hand side
 
 [rho, lambda_max] = eigs(lhs, 1, 'largestreal');
 
+a = 1-lambda_max - 0.15;
+b = lambda_max + 0.15;
 
-spec = eig(lhs);
-iid = (spec > 1e-6);
-spec_E = sort(spec(iid));
+pts = 500;
+epsi = 1e-3;
+s = linspace(a,b, pts);
+
+vals_extr = compute_polar_func(chnkrs, epsi, a, b, pts);
 
 
 
@@ -142,10 +146,14 @@ axis image
 colorbar
 pbaspect([1 1 1]) 
 
+
 nexttile
-plot(1:length(spec_E), spec_E, '.', 'MarkerSize',18)
-xlabel('index', 'FontSize',12)
-ylabel('eigenvalues', 'FontSize',12)
+plot(real(s), real(vals_extr), 'LineWidth',1.5);
+hold on 
+plot(real(s), imag(vals_extr), 'LineWidth',1.5);
+xlabel('s-plane', 'FontSize',12)
+ylabel('Polarizability(22)', 'FontSize',12)
+legend({'Real-part', 'Imaginary part'}, 'FontSize',12, 'Location','northeast')
 axis square
 pbaspect([1 1 1]) 
 
