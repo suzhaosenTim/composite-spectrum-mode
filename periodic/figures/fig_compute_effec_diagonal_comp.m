@@ -138,7 +138,7 @@ true_ans = pi*rad^2*2;
 abs(mom_0 - true_ans)
 
 
-s = linspace(0,1 , 5000) + 1e-3i;
+s = linspace(0,1 , 400) + 1e-3i;
 
 vals_extr = 1 - sum(1./(s-s2).*measure_wts(1,:).'.*coef);
 vals_extr_2 = 1 - sum(1./(s-s2).*measure_wts(2,:).'.*coef_2);
@@ -150,7 +150,7 @@ t = tiledlayout(fig,1,3, ...
     'TileSpacing','compact', ...
     'Padding','loose');
 nexttile
-plot(real(s), real(vals_extr), 'LineWidth',2);
+plot(real(s), real(vals_extr), '*-', 'LineWidth',2);
 hold on 
 plot(real(s), imag(vals_extr),'LineWidth',2);
 xlabel('s-plane', 'FontSize',12)
@@ -160,7 +160,7 @@ axis square
 pbaspect([1 1 1]) 
 
 nexttile
-plot(real(s), real(vals_extr_2), 'LineWidth',2);
+plot(real(s), real(vals_extr_2), '*-','LineWidth',2);
 hold on 
 plot(real(s), imag(vals_extr_2),'LineWidth',2);
 xlabel('s-plane', 'FontSize',12)

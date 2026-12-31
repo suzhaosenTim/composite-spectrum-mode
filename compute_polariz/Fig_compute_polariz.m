@@ -79,7 +79,7 @@ t = tiledlayout(fig,1,3, ...
 
 
 nexttile
-plot(real(s), real(polariz_x), 'LineWidth', 2)
+plot(real(s), real(polariz_x), "*-", 'LineWidth', 2)
 hold on 
 plot(real(s), imag(polariz_x), 'LineWidth',2)
 xlabel('s-plane', 'FontSize',12)
@@ -91,7 +91,7 @@ pbaspect([1 1 1])
 
 
 nexttile
-plot(real(s), real(polariz_y), 'LineWidth', 2)
+plot(real(s), real(polariz_y),"*-", 'LineWidth', 2)
 hold on 
 plot(real(s), imag(polariz_y), 'LineWidth',2)
 xlabel('s-plane', 'FontSize',12)

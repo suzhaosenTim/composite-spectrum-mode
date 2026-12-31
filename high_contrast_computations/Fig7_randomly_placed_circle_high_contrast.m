@@ -10,7 +10,6 @@ ninc = 16;
 
 [chnkr_int, ctrs, chnkrs] = rand_circles(L, rad, ninc);
 
-chnkrs = refine(chnkrs, struct('nover', 1));
 
 fkern = @(s,t) chnk.lap2d.kern(s,t,'sprime');
 
@@ -118,7 +117,7 @@ set(h,'EdgeColor','None'); hold on;
 plot(chnkrs,'k-','LineWidth',1);
 xlabel('x-axis', 'FontSize',12)
 ylabel('y-axis', 'FontSize',12)
-title('log10 Electric field ', 'FontSize',12)
+title('Electric field (log10 scale)', 'FontSize',12)
 colorbar
 axis equal
 pbaspect([1 1 1]) 
@@ -149,14 +148,14 @@ utarg = zeros(nt, 1);
 
 
 nexttile
- h = pcolor(xx,yy,nan(size(xx)));
- set(h,'EdgeColor','None'); 
- hold on;
- plot(chnkrs,'k-','LineWidth',1);
- xlabel('x-axis', 'FontSize',12)
- ylabel('y-axis', 'FontSize',12)
- title('Field Error (Relative)', 'FontSize',12)
- colorbar
+h = pcolor(xx,yy,nan(size(xx)));
+set(h,'EdgeColor','None'); 
+hold on;
+plot(chnkrs,'k-','LineWidth',1);
+xlabel('x-axis', 'FontSize',12)
+ylabel('y-axis', 'FontSize',12)
+title('Field error (log10 scale)', 'FontSize',12)
+colorbar
 axis equal
 pbaspect([1 1 1]) 
     
@@ -185,4 +184,4 @@ end
 
 set(fig,'Position',[100 100 1300 500])
 
-%exportgraphics(gcf,'high contrast circles.pdf','ContentType','vector')
+exportgraphics(gcf,'high contrast circles.pdf','ContentType','vector')

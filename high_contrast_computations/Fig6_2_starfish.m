@@ -183,7 +183,7 @@ set(h,'EdgeColor','None'); hold on;
 plot(chnkrs,'k','LineWidth',1);
 xlabel('x-axis', 'FontSize',12)
 ylabel('y-axis', 'FontSize',12)
-title('log10 Electric field ', 'FontSize',12)
+title('Electric field (log10 scale)', 'FontSize',12)
 colorbar
 axis equal
 pbaspect([1 1 1]) 
@@ -195,7 +195,7 @@ set(h,'EdgeColor','None'); hold on;
 plot(chnkrs,'k','LineWidth',1);
 xlabel('x-axis', 'FontSize',12)
 ylabel('y-axis', 'FontSize',12)
-title('Field Error (Relative)', 'FontSize',12)
+title('Field error (log10 scale)', 'FontSize',12)
 colorbar
 axis equal
 pbaspect([1 1 1]) 

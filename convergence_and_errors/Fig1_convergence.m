@@ -16,6 +16,7 @@ nch = 1:1:8;
 
 rel_err_max = zeros(1, length(nch));
 rel_err_min = zeros(1, length(nch));
+rel_err_polar = zeros(1,length(nch));
 npts = zeros(1, length(nch));
 cond_number = zeros(1, length(nch));
 
@@ -86,12 +87,48 @@ for ii = 1: length(nch)
     rel_err_max(ii) = max_err_upp;
     rel_err_min(ii) = max_err_low;
 
+
+
+
+    epsilon1 = 10^(15);   epsilon2 = 1;
+
+    s = 1/(1-epsilon1/epsilon2);
+
+
+
+    stb = stb_multiple(chnkr_int);    
+    
+
+    lhs_p = (0.5-s).*eye(chnkrs.npt) + sysmat + stb ;
+
+
+    rhs = -chnkrs.n(1,:).';
+
+    rho = lhs_p\rhs;
+
+
+    x1 = chnkrs.r(1,:);
+    wts = chnkrs.wts;
+
+    integrand = rho.*x1.';
+
+    polariz_num = -(wts(:).')*integrand;
+
+    n = 400;
+    delta1 = delta - 2*rad;
+
+    polariz = asymptot_high_contrast(n,rad, epsilon1, delta1);
+
+    rel_err_polar(ii) = norm(polariz-polariz_num)/(norm(polariz));
+
 end
+
+
 
 fig = figure;
 clf
 
-t = tiledlayout(fig,1,2, ...
+t = tiledlayout(fig,1,3, ...
     'TileSpacing','compact', ...
     'Padding','loose');
 
@@ -99,17 +136,28 @@ t = tiledlayout(fig,1,2, ...
 nexttile
 loglog(npts(1:8), rel_err_max(1:8), '.-', 'LineWidth',2,'MarkerSize',12)
 hold on 
-loglog(npts(1:8), rel_err_min(1:8), '.-', 'LineWidth',2,'MarkerSize',12)
+loglog(npts(1:8), rel_err_min(1:8), '-.', 'LineWidth',2,'MarkerSize',12)
 hold on 
 loglog(npts(1:8), (10^22).*npts(1:8).^(-14), '--k', 'LineWidth',2)
  
-legend({'Max eigenvalue relative error', 'Min eigenvalue relative error', 'n^{-14}'}, 'FontSize',14)
+lgd = legend({'largest eigenvalue error', 'smallest eigenvalue error', 'n^{-14}'}, 'FontSize',10);
+lgd.Location = 'northeast';
 xlabel('Discretization nodes (Total)', 'FontSize',12)
 ylabel('Relative error','FontSize',12)
 %title('Convergence test', 'FontSize',16)
 grid on
 axis square
 
+
+nexttile
+loglog(npts(1:8), rel_err_polar(1:8), '.-', 'LineWidth',2,'MarkerSize',12)
+hold on 
+loglog(npts(1:8), (10^22).*npts(1:8).^(-14), '--k', 'LineWidth',2)
+grid on
+legend({'polarizability relative error', 'n^{-14}'}, 'FontSize',10)
+xlabel('Discretization nodes (Total)', 'FontSize',12)
+ylabel('Relative error','FontSize',12)
+axis square
 
 
 nexttile
@@ -120,7 +168,11 @@ plot(chnkrs, 'xk', 'LineWidth',2)
 axis equal
 pbaspect([1 1 1]) 
 
-set(fig, 'Units','pixels', 'Position',[50 50 1200 700]);
 
 
+
+
+%set(fig, 'Units','pixels', 'Position',[50 50 1200 700]);
+
+set(fig,'Position',[100 100 1300 500])
 exportgraphics(gcf,'convergence_figure.pdf','ContentType','vector')

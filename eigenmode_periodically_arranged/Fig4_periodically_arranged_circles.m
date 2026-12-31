@@ -148,9 +148,9 @@ pbaspect([1 1 1])
 
 
 nexttile
-plot(real(s), real(vals_extr), 'LineWidth',1.5);
+plot(real(s), real(vals_extr), "*-", 'LineWidth',2);
 hold on 
-plot(real(s), imag(vals_extr), 'LineWidth',1.5);
+plot(real(s), imag(vals_extr), 'LineWidth',2);
 xlabel('s-plane', 'FontSize',12)
 ylabel('Polarizability(22)', 'FontSize',12)
 legend({'Real-part', 'Imaginary part'}, 'FontSize',12, 'Location','northeast')
